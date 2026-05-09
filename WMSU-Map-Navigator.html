@@ -1,0 +1,509 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMSU Navigator | Campus Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="WMSU-Map-Navigator.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showStage(1)" style="cursor:pointer">
+                WMSU <span>Navigator</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="Landing-Page.html" id="nav-home">Home</a></li>
+                    <li><a href="Preview.html" id="nav-preview">Preview</a></li>
+                    <li><a href="Landing-Page.html#how-to-use">Tutorial</a></li>
+                    <li><a href="#" id="nav-map" onclick="requestLocationAndShowMap()">Map</a></li>
+                    <li><a href="Contacts.html">Contact</a></li>
+                    <li><a href="Admin-Login-Page.html">Admin</a></li>
+                </ul>
+            </nav>
+            <button class="nav-btn" onclick="requestLocationAndShowMap()">Explore Campus</button>
+        </div>
+    </header>
+
+    <section id="stage-1" class="stage active">
+        <div class="hero-simple">
+            <div style="max-width: 600px; margin: 0 auto; text-align: left;">
+                <a href="Landing-Page.html" class="back-btn" style="text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Exit Navigator
+                </a>
+            </div>
+            <span class="hero-tag">Smart Campus Navigation</span>
+            <h1>Navigate WMSU <span>Smarter</span></h1>
+        </div>
+        <div class="global-search">
+            <input type="text" placeholder="Search any building (e.g. CCS, CTE)..." id="global-search-input" autocomplete="off" oninput="handleGlobalInput()" onkeydown="if(event.key === 'Enter') globalSearch()">
+            <i class="fa-solid fa-xmark clear-btn" id="clear-global" style="display:none;" onclick="clearSearch('global-search-input', 'clear-global')"></i>
+            <button onclick="globalSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div id="global-results" class="search-results-dropdown"></div>
+        </div>
+
+        <div class="campus-grid">
+            <div class="campus-card" onclick="selectCampus('Campus A')">
+                <img src="A.png" alt="Campus A">
+                <div class="campus-overlay">
+                    <h2>Campus A</h2>
+                    
+                </div>
+            </div>
+            <div class="campus-card" onclick="selectCampus('Campus B')">
+                <img src="B.png" alt="Campus B">
+                <div class="campus-overlay">
+                    <h2>Campus B</h2>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="direct-map-link">
+            <button class="secondary-btn" onclick="requestLocationAndShowMap()">
+                <i class="fa-solid fa-map-location-dot"></i> Show Map with Direction
+            </button>
+        </div>
+    </section>
+
+    <section id="stage-2" class="stage">
+        <main class="app-layout">
+            <aside class="sidebar">
+                <button class="back-btn" onclick="showStage(1)">
+                    <i class="fa-solid fa-arrow-left"></i> Change Campus
+                </button>
+                <h2 id="selected-campus-title">Campus Directory</h2>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="dir-search" placeholder="Search building..." oninput="handleDirInput()" onkeydown="if(event.key === 'Enter') filterDirectory()">
+                    <i class="fa-solid fa-circle-xmark clear-btn" id="clear-dir" style="display:none;" onclick="clearSearch('dir-search', 'clear-dir')"></i>
+                    <div id="dir-results" class="search-results-dropdown"></div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Building Type</label>
+                    <select id="type-filter" onchange="filterDirectory()">
+                        <option value="All">All Types</option>
+                        <option value="Academic">Academic Buildings</option>
+                        <option value="Facility">Campus Facilities</option>
+                    </select>
+                </div>
+
+                <div id="directory-list" class="scroll-list">
+                    </div>
+            </aside>
+
+            <section class="preview-area">
+                <div class="static-map-box">
+                    <!-- Image Map Generated by http://www.image-map.net/ -->
+                    <img src="MapClick.jpg" usemap="#image-map" alt="Campus Layout">
+
+                    <map name="image-map">
+                        <area target="" alt="College of Liberal Arts" title="College of Liberal Arts" href="#" onclick="showPreview('cla'); return false;" coords="378,229,20" shape="circle">
+                        <area target="" alt="Carpentry Shop" title="Carpentry Shop" href="#" onclick="showPreview('carpentry'); return false;" coords="224,414,20" shape="circle">
+                        <area target="" alt="Gymnasium " title="Gymnasium " href="#" onclick="showPreview('gym'); return false;" coords="301,403,20" shape="circle">
+                        <area target="" alt="Gazeboo" title="Gazeboo" href="#" onclick="showPreview('gazebo'); return false;" coords="375,452,20" shape="circle">
+                        <area target="" alt="Motorpool/Plant Engineering Serv " title="Motorpool/Plant Engineering Serv " href="#" onclick="showPreview('motorpool'); return false;" coords="396,498,20" shape="circle">
+                        <area target="" alt="Misto" title="Misto" href="#" onclick="showPreview('misto'); return false;" coords="438,507,20" shape="circle">
+                        <area target="" alt="Adminisration Building " title="Adminisration Building " href="#" onclick="showPreview('admin'); return false;" coords="446,434,20" shape="circle">
+                        <area target="" alt="College of Architecture " title="College of Architecture " href="#" onclick="showPreview('architecture'); return false;" coords="505,88,25" shape="circle">
+                        <area target="" alt="Upress" title="Upress" href="#" onclick="showPreview('upress'); return false;" coords="653,280,20" shape="circle">
+                        <area target="" alt="Alumni Building " title="Alumni Building " href="#" onclick="showPreview('alumni'); return false;" coords="742,172,20" shape="circle">
+                        <area target="" alt="College of Asian and Islamic Studies " title="College of Asian and Islamic Studies " href="#" onclick="showPreview('cais'); return false;" coords="826,395,20" shape="circle">
+                        <area target="" alt="Training Center " title="Training Center " href="#" onclick="showPreview('training'); return false;" coords="858,231,20" shape="circle">
+                        <area target="" alt="Student Kiosk Akbayan Building " title="Student Kiosk Akbayan Building " href="#" onclick="showPreview('kiosk'); return false;" coords="871,437,20" shape="circle">
+                        <area target="" alt="College of Computing Studies " title="College of Computing Studies " href="#" onclick="showPreview('ccs'); return false;" coords="917,387,20" shape="circle">
+                        <area target="" alt="Muslim Student Association " title="Muslim Student Association " href="#" onclick="showPreview('msa'); return false;" coords="888,344,20" shape="circle">
+                        <area target="" alt="IILS- High School Building " title="IILS- High School Building " href="#" onclick="showPreview('high_school'); return false;" coords="790,275,20" shape="circle">
+                        <area target="" alt="Elementary - ILS Building " title="Elementary - ILS Building " href="#" onclick="showPreview('elementary'); return false;" coords="614,111,20" shape="circle">
+                        <area target="" alt="Covered Court " title="Covered Court " href="#" onclick="showPreview('court'); return false;" coords="564,162,20" shape="circle">
+                        <area target="" alt="College of Criminal Justice Education " title="College of Criminal Justice Education " href="#" onclick="showPreview('ccje'); return false;" coords="799,330,20" shape="circle">
+                        <area target="" alt="College of Law" title="College of Law" href="#" onclick="showPreview('law'); return false;" coords="476,242,20" shape="circle">
+                    </map>
+                </div>
+                <div id="building-detail-card" class="detail-card hidden">
+                    <button class="close-detail" onclick="closePreview()">&times;</button>
+                    <img id="detail-img" src="" alt="">
+                    <div class="detail-info">
+                        <span class="panel-badge" id="detail-badge">Academic</span>
+                        <h3 id="detail-name">Building Name</h3>
+                        <p id="detail-desc">Description goes here.</p>
+                        <button class="primary-btn" onclick="requestLocationAndShowMap()">
+                            <i class="fa-solid fa-route"></i> Show Path
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <section id="stage-3" class="stage">
+        <div class="map-interface">
+            <div class="map-sidebar">
+                <button class="back-btn" onclick="showStage(2)">
+                    <i class="fa-solid fa-arrow-left"></i> Back to List
+                </button>
+                <h3>Campus Navigator</h3>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="map-search" placeholder="Find on map..." oninput="handleMapInput()" onkeydown="if(event.key === 'Enter') renderMapList()">
+                    <i class="fa-solid fa-circle-xmark clear-btn" id="clear-map" style="display:none;" onclick="clearSearch('map-search', 'clear-map')"></i>
+                    <div id="map-results" class="search-results-dropdown"></div>
+                </div>
+                <div id="map-list" class="scroll-list">
+                </div>
+            </div>
+            <div class="map-viewer-full">
+                <div id="map-loading-screen" class="map-loader">
+                    <div class="spinner"></div>
+                    <p style="font-weight: 600; color: var(--muted);">Loading Crimson Map...</p>
+                </div>
+                <iframe id="main-map-iframe" src="https://app.mappedin.com/map/69f69fcd441acd000b7c2d23" allowfullscreen onload="document.getElementById('map-loading-screen').style.display='none'"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOM LOCATION POPUP -->
+    <div id="location-modal" class="location-modal">
+        <div class="loc-content">
+            <div class="loc-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h2>Enable Location?</h2>
+            <p>To provide real-time directions and find the building nearest to you, we need access to your device location.</p>
+            <div class="loc-btns">
+                <button class="primary-btn" onclick="handleLocationChoice(true)">Allow Location Access</button>
+                <button class="secondary-btn" onclick="handleLocationChoice(false)">Not Now, Just Show Map</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const buildings = {
+            ccs: { title: "College of Computing Studies", desc: "The hub of technology and innovation at WMSU, preparing students for the digital frontier.", img: "ccs.png", campus: "Campus B", type: "Academic" },
+            cte: { title: "College of Teacher Education", desc: "A center of excellence with a long legacy of shaping the nation's future educators.", img: "CTE.png", campus: "Campus A", type: "Academic" },
+            csm: { title: "College of Science and Mathematics", desc: "Dedicated to scientific discovery and mathematical precision in higher education.", img: "csm.png", campus: "Campus B", type: "Academic" },
+            coe: { title: "College of Engineering", desc: "Fostering innovation and technical expertise across various engineering disciplines.", img: "A.png", campus: "Campus A", type: "Academic" },
+            auditorium: { title: "University Auditorium", desc: "The premier venue for grand university assemblies, cultural events, and graduation rites.", img: "A.png", campus: "Campus A", type: "Facility" },
+            canteen: { title: "University Canteen", desc: "Main food service center providing nourishment to the university community.", img: "canteen.png", campus: "Campus B", type: "Facility" },
+            cla: { title: "College of Liberal Arts", desc: "Academic hub for humanities, social sciences, and the development of critical thinking.", img: "A.png", campus: "Campus A", type: "Academic" },
+            carpentry: { title: "Carpentry Shop", desc: "Physical plant facility for maintenance and university woodworks projects.", img: "A.png", campus: "Campus A", type: "Facility" },
+            gym: { title: "Gymnasium", desc: "Multi-purpose sports facility and home to various university athletic programs.", img: "A.png", campus: "Campus A", type: "Facility" },
+            gazebo: { title: "Gazebo", desc: "A serene spot for student relaxation, group studies, and campus socialization.", img: "A.png", campus: "Campus A", type: "Facility" },
+            motorpool: { title: "Motorpool", desc: "Plant Engineering and Services hub managing university vehicles and maintenance.", img: "A.png", campus: "Campus A", type: "Facility" },
+            misto: { title: "MISTO", desc: "Management Information Systems and Technology Office, driving the university's digital transformation.", img: "A.png", campus: "Campus A", type: "Facility" },
+            admin: { title: "Administration Building", desc: "The central executive hub housing the Office of the President and key administrative services.", img: "admin.png", campus: "Campus A", type: "Facility" },
+            architecture: { title: "College of Architecture", desc: "Nurturing creativity and design excellence in future architects and urban planners.", img: "A.png", campus: "Campus A", type: "Academic" },
+            upress: { title: "UPress", desc: "The university's official printing and publishing house for academic and administrative materials.", img: "B.png", campus: "Campus B", type: "Facility" },
+            alumni: { title: "Alumni Building", desc: "A dedicated space for the WMSU alumni community to reconnect and contribute.", img: "B.png", campus: "Campus B", type: "Facility" },
+            cais: { title: "College of Asian and Islamic Studies", desc: "A unique academic center focused on the rich cultural and religious heritage of the region.", img: "B.png", campus: "Campus B", type: "Academic" },
+            training: { title: "Training Center", desc: "A modern facility for workshops, seminars, and professional development programs.", img: "trainingCenter.png", campus: "Campus B", type: "Facility" },
+            kiosk: { title: "Student Kiosk", desc: "Student hub located within the Akbayan Building for quick services and information.", img: "B.png", campus: "Campus B", type: "Facility" },
+            msa: { title: "Muslim Student Association", desc: "Cultural and religious center supporting the spiritual and social needs of Muslim students.", img: "B.png", campus: "Campus B", type: "Facility" },
+            high_school: { title: "High School Building", desc: "The secondary education wing of the Integrated Laboratory School (ILS).", img: "highschool.png", campus: "Campus B", type: "Academic" },
+            elementary: { title: "Elementary Building", desc: "The primary education wing of the Integrated Laboratory School (ILS).", img: "B.png", campus: "Campus B", type: "Academic" },
+            court: { title: "Covered Court", desc: "Multi-purpose sports court used for basketball, volleyball, and university events.", img: "court.png", campus: "Campus A", type: "Facility" },
+            ccje: { title: "College of Criminal Justice Education", desc: "Training future leaders in law enforcement, public safety, and criminal justice.", img: "criminology.png", campus: "Campus B", type: "Academic" },
+            law: { title: "College of Law", desc: "Providing high-quality legal education and producing dedicated legal professionals.", img: "A.png", campus: "Campus A", type: "Academic" }
+        };
+
+        let selectedCampus = "Campus A";
+
+        function showStage(stageNumber) {
+            // Clear search inputs when changing stages to prevent stale filters
+            document.getElementById('global-search-input').value = '';
+            document.getElementById('dir-search').value = '';
+            document.getElementById('map-search').value = '';
+            document.getElementById('global-results').style.display = 'none';
+            if(document.getElementById('dir-results')) document.getElementById('dir-results').style.display = 'none';
+            if(document.getElementById('map-results')) document.getElementById('map-results').style.display = 'none';
+            
+            // Hide all clear buttons when switching stages
+            document.querySelectorAll('.clear-btn').forEach(btn => btn.style.display = 'none');
+
+            document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+            document.getElementById(`stage-${stageNumber}`).classList.add('active');
+            
+            // Update active nav link
+            document.querySelectorAll('.navbar a').forEach(a => a.classList.remove('active'));
+            const navIds = ['nav-home', 'nav-preview', 'nav-map'];
+            if(navIds[stageNumber-1]) document.getElementById(navIds[stageNumber-1]).classList.add('active');
+
+            // Re-render lists when stages are shown to ensure fresh data/filters
+            if(stageNumber === 1) {
+                // No specific render needed for stage 1, but good to reset if any global search was active
+                // The campus grid is static.
+            }
+            if(stageNumber === 2) renderDirectory();
+            if(stageNumber === 3) renderMapList();
+        }
+
+        function selectCampus(campusName) {
+            selectedCampus = campusName;
+            showStage(2);
+        }
+
+        function renderDirectory() {
+            const list = document.getElementById('directory-list');
+            const typeFilter = document.getElementById('type-filter').value;
+            const searchTerm = document.getElementById('dir-search').value.toLowerCase().trim();
+            
+            document.getElementById('selected-campus-title').innerText = `${selectedCampus} Directory`;
+            list.innerHTML = "";
+
+            Object.keys(buildings).forEach(id => {
+                const b = buildings[id];
+                const matchesCampus = b.campus === selectedCampus;
+                const matchesType = typeFilter === "All" || b.type === typeFilter;
+                
+                // YouTube-style filtering: prioritize items starting with the first letter typed
+                const matchesSearch = searchTerm === "" || 
+                                      b.title.toLowerCase().startsWith(searchTerm);
+
+                if (matchesCampus && matchesType && matchesSearch) {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.onclick = () => showPreview(id);
+                    card.innerHTML = `
+                        <img src="${b.img}" alt="${b.title}">
+                        <div>
+                            <h4>${b.title}</h4>
+                            <p><strong>${b.type}</strong> — ${b.desc}</p>
+                        </div>
+                    `;
+                    list.appendChild(card);
+                }
+            });
+        }
+
+        function filterDirectory() { renderDirectory(); }
+
+        function showPreview(id) {
+            const b = buildings[id];
+            const detailCard = document.getElementById('building-detail-card');
+            detailCard.classList.remove('hidden');
+            document.getElementById('detail-img').src = b.img;
+            document.getElementById('detail-name').innerText = b.title;
+            document.getElementById('detail-desc').innerText = b.desc;
+            document.getElementById('detail-badge').innerText = b.type;
+            // Scroll to detail card on mobile
+            detailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closePreview() {
+            document.getElementById('building-detail-card').classList.add('hidden');
+        }
+
+        function globalSearch() {
+            const input = document.getElementById('global-search-input');
+            const searchTerm = input.value.toLowerCase().trim();
+            if (!searchTerm) return;
+
+            // Find the first building that matches the title
+            const matchId = Object.keys(buildings).find(id => 
+                buildings[id].title.toLowerCase().includes(searchTerm)
+            );
+
+            if (matchId) {
+                const b = buildings[matchId];
+                selectedCampus = b.campus; 
+                showStage(2);
+                // Set values after showStage because showStage clears inputs
+                document.getElementById('dir-search').value = b.title;
+                handleDirInput(); 
+                showPreview(matchId);
+            } else {
+                showStage(2);
+                document.getElementById('dir-search').value = searchTerm;
+                handleDirInput();
+            }
+            document.getElementById('global-results').style.display = 'none';
+        }
+
+        function renderMapList() {
+            const list = document.getElementById('map-list');
+            const searchTerm = document.getElementById('map-search').value.toLowerCase().trim();
+            list.innerHTML = "";
+
+            let foundResults = false;
+            Object.keys(buildings).forEach(id => {
+                const b = buildings[id];
+                const matchesSearch = searchTerm === "" || b.title.toLowerCase().startsWith(searchTerm) ||
+                                      b.desc.toLowerCase().includes(searchTerm) ||
+                                      b.campus.toLowerCase().includes(searchTerm) ||
+                                      b.type.toLowerCase().includes(searchTerm);
+
+                if (matchesSearch) {
+                    const item = document.createElement('div');
+                    item.className = 'card-mini';
+                    item.innerHTML = `<img src="${b.img}" alt="${b.title}"><div><h4>${b.title}</h4><p>${b.campus}</p></div>`;
+                    item.onclick = () => {
+                        selectedCampus = b.campus;
+                        showStage(2);
+                        showPreview(id);
+                    };
+                    list.appendChild(item);
+                    foundResults = true;
+                }
+            });
+        }
+
+        function handleGlobalInput() {
+            const input = document.getElementById('global-search-input');
+            const resultsBox = document.getElementById('global-results');
+            const searchTerm = input.value.toLowerCase();
+
+            toggleClearBtn('global-search-input', 'clear-global');
+
+            if (searchTerm.length < 1) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            resultsBox.innerHTML = "";
+            let matches = Object.keys(buildings).filter(id => 
+                buildings[id].title.toLowerCase().startsWith(searchTerm)
+            );
+
+            if (matches.length > 0) {
+                matches.forEach(id => {
+                    const b = buildings[id];
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> <span>${b.title}</span> <small>${b.campus}</small>`;
+                    div.onclick = () => {
+                        input.value = b.title;
+                        globalSearch();
+                    };
+                    resultsBox.appendChild(div);
+                });
+                resultsBox.style.display = 'block';
+            } else {
+                resultsBox.style.display = 'none';
+            }
+        }
+
+        function clearSearch(inputId, btnId) {
+            document.getElementById(inputId).value = '';
+            toggleClearBtn(inputId, btnId);
+            if (inputId === 'dir-search') renderDirectory();
+            if (inputId === 'map-search') renderMapList();
+            // Hide suggestions on clear
+            if (inputId === 'dir-search') document.getElementById('dir-results').style.display = 'none';
+            if (inputId === 'map-search') document.getElementById('map-results').style.display = 'none';
+            document.getElementById(inputId).focus();
+        }
+
+        function handleDirInput() {
+            const input = document.getElementById('dir-search');
+            const resultsBox = document.getElementById('dir-results');
+            const searchTerm = input.value.toLowerCase().trim();
+
+            toggleClearBtn('dir-search', 'clear-dir');
+            filterDirectory();
+
+            if (searchTerm.length < 1) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            resultsBox.innerHTML = "";
+            let matches = Object.keys(buildings).filter(id => 
+                buildings[id].campus === selectedCampus &&
+                buildings[id].title.toLowerCase().startsWith(searchTerm)
+            );
+
+            if (matches.length > 0) {
+                matches.forEach(id => {
+                    const b = buildings[id];
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> <span>${b.title}</span>`;
+                    div.onclick = () => {
+                        input.value = b.title;
+                        filterDirectory();
+                        showPreview(id);
+                        resultsBox.style.display = 'none';
+                    };
+                    resultsBox.appendChild(div);
+                });
+                resultsBox.style.display = 'block';
+            } else {
+                resultsBox.style.display = 'none';
+            }
+        }
+
+        function handleMapInput() {
+            const input = document.getElementById('map-search');
+            const resultsBox = document.getElementById('map-results');
+            const searchTerm = input.value.toLowerCase().trim();
+
+            toggleClearBtn('map-search', 'clear-map');
+            renderMapList();
+
+            if (searchTerm.length < 1) {
+                resultsBox.style.display = 'none';
+                return;
+            }
+
+            resultsBox.innerHTML = "";
+            let matches = Object.keys(buildings).filter(id => 
+                buildings[id].title.toLowerCase().startsWith(searchTerm)
+            );
+
+            if (matches.length > 0) {
+                matches.forEach(id => {
+                    const b = buildings[id];
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i> <span>${b.title}</span> <small>${b.campus}</small>`;
+                    div.onclick = () => {
+                        input.value = b.title;
+                        renderMapList();
+                        resultsBox.style.display = 'none';
+                        // Navigate to detail for map suggestions
+                        selectedCampus = b.campus;
+                        showStage(2);
+                        showPreview(id);
+                    };
+                    resultsBox.appendChild(div);
+                });
+                resultsBox.style.display = 'block';
+            } else {
+                resultsBox.style.display = 'none';
+            }
+        }
+
+        // Close all search dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            const containers = ['.global-search', '.search-box'];
+            const isInsideSearch = containers.some(selector => e.target.closest(selector));
+            if (!isInsideSearch) {
+                document.getElementById('global-results').style.display = 'none';
+                const dirRes = document.getElementById('dir-results');
+                const mapRes = document.getElementById('map-results');
+                if(dirRes) dirRes.style.display = 'none';
+                if(mapRes) mapRes.style.display = 'none';
+            }
+        });
+
+        function requestLocationAndShowMap() {
+            // Show the custom UI first instead of standard browser prompt
+            document.getElementById('location-modal').style.display = 'flex';
+        }
+
+        function handleLocationChoice(granted) {
+            document.getElementById('location-modal').style.display = 'none';
+            
+            // Purely UI/UX simulation: proceed to map regardless of choice, 
+            // but "granted" simulates a successful 'mock' location lock.
+            if (granted) {
+                console.log("UI Simulation: User allowed location. Navigating to map...");
+            }
+            showStage(3);
+        }
+    </script>
+</body>
+</html>
